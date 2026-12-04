@@ -352,7 +352,7 @@ FUNCTION void write_bigoutput()
     SS2out << "Current_phase: " << current_phase() << endl;
     SS2out << "Jitter: " << jitter << endl;
     SS2out << "ALK_tolerance: " << ALK_tolerance << endl;
-    # additional run settings
+    // additional run settings
     SS2out << "Final_convergence_criterion: " << final_conv << endl
            << "SD_report_year_range: " << STD_Yr_min << " " << STD_Yr_max << endl;
     if (N_STD_Yr_RD > 0)
