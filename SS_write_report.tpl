@@ -375,7 +375,7 @@ FUNCTION void write_bigoutput()
       if (Do_MSY == 5)
       {
         SS2out << "MSY_units: " << MSY_units << " # 1=dead_catch; 2=retained_catch_without_excluded_bycatch; 3=retained_catch; 4=profits" << endl
-               << "Fleet CostPerF PricePerKg AdjustBenchF Fleet_name" << endl;
+               << "Fleet CostPerF PricePerMt AdjustBenchF Fleet_name" << endl
         for (f = 1; f <= Nfleet; f++)
         {
           SS2out << f << " " << CostPerF(f) << " " << PricePerF(f) << " " << AdjustBenchF(f) << " " << fleetname(f) << endl;
