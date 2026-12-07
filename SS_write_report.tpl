@@ -374,8 +374,8 @@ FUNCTION void write_bigoutput()
       }
       if (Do_MSY == 5)
       {
-        SS2out << "MSY_units: " << MSY_units << " # 1=dead_catch; 2=retained_catch_without_excluded_bycatch; 3=retained_catch; 4=profits" << endl
-               << "Fleet CostPerF PricePerMt AdjustBenchF Fleet_name" << endl
+        SS2out << "MSY_units: " << MSY_units << " # 1=dead biomass; 2=dead biomass without excluded bycatch; 3=retained biomass; 4=profits using price and costs" << endl
+               << "Fleet Cost_per_F Price_per_mt include_in_Fmey_search Fleet_name" << endl;
         for (f = 1; f <= Nfleet; f++)
         {
           SS2out << f << " " << CostPerF(f) << " " << PricePerF(f) << " " << AdjustBenchF(f) << " " << fleetname(f) << endl;
@@ -405,8 +405,10 @@ FUNCTION void write_bigoutput()
       {
         if (Fcast_MGparm_ave(k, 1) > 0)
         {
-          SS2out << Fcast_MGparm_ave(k, 1) << " " << Fcast_MGparm_ave(k, 2) << " "
-                 << Fcast_MGparm_ave(k, 3) << " " << Fcast_MGparm_ave(k, 4) << endl;
+          SS2out << Fcast_MGparm_ave(k, 1) << " "
+                 << (k == 10 ? Fcast_timevary_Selex : Fcast_MGparm_ave(k, 2)) << " "
+                 << (k == 10 ? Fcast_Sel_yr1 : k == 11 ? Fcast_RelF_yr1 : k == 12 ? Fcast_Rec_yr1 : Fcast_MGparm_ave(k, 3)) << " "
+                 << (k == 10 ? Fcast_Sel_yr2 : k == 11 ? Fcast_RelF_yr2 : k == 12 ? Fcast_Rec_yr2 : Fcast_MGparm_ave(k, 4)) << endl;
         }
       }
 

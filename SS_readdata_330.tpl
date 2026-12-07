@@ -3943,12 +3943,17 @@
         }
         case 2:
         {
-          MSY_name = "find_Fmsy_to_maximize_retained_catch";
+          MSY_name = "find_Fmsy_to_maximize_dead_catch_without_excluded_bycatch";
           break;
         }
         case 3:
         {
-          MSY_name = "find_Fmey_to_maximize_profits_(retained_catch_revenue_-_fleet_cost";
+          MSY_name = "find_Fmsy_to_maximize_retained_catch";
+          break;
+        }
+        case 4:
+        {
+          MSY_name = "find_Fmey_to_maximize_profits";
           break;
         }
       }
