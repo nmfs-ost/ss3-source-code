@@ -874,6 +874,14 @@
       break;
     }
   }
+  if ((natM_type == 2 || natM_type == 6) && WTage_rd > 0)
+  {
+    N_warn++;
+    warnstream << "Warning: Lorenzen natural mortality (natM_type " << natM_type
+               << ") is computed from the growth parameters, but empirical weight-at-age is in use. "
+               << "Consider age-specific M (natM_type 3) instead.";
+    write_message(WARN, 0);
+  }
   // clang-format off
  END_CALCS
 
