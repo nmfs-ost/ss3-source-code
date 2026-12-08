@@ -876,8 +876,8 @@
   }
   if ((natM_type == 2 || natM_type == 6) && WTage_rd > 0)
   {
-    warnstream << "Warning: Lorenzen natural mortality (natM_type " << natM_type
-               << ") is computed from the growth parameters, but empirical weight-at-age is in use. "
+    warnstream << "Warning: Lorenzen M (natM_type " << natM_type
+               << ") cannot be used reliably with EWAA because it uses parameter based weight-at-age, not the input EWAA body weights."
                << "Consider age-specific M (natM_type 3) instead.";
     write_message(WARN, 0);
   }
