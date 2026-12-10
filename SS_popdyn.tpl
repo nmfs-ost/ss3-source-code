@@ -1863,6 +1863,7 @@ FUNCTION void SSBpR_Calc(const prevariable& equ_Recr)
   dvariable crashtemp;
   dvariable crashtemp1;
   dvar_matrix Survivors(1, pop, 1, gmorph);
+  Survivors.initialize();
   dvar_matrix Survivors2(1, pop, 1, gmorph);
 
   t_base = styr + (eq_yr - styr) * nseas - 1;
