@@ -215,15 +215,7 @@ PARAMETER_SECTION
 
  LOCAL_CALCS
   // clang-format on
-  if (do_recdev == 0)
-  {
-    s = -1;
-  }
-  else
-  {
-    s = YrMax;
-  }
-  if (Do_Impl_Error > 0)
+   if (Do_Impl_Error > 0)
   {
     k = Fcast_recr_PH2;
     j = YrMax;
@@ -235,7 +227,7 @@ PARAMETER_SECTION
   }
   // clang-format off
  END_CALCS
-  init_bounded_vector Fcast_recruitments(recdev_end+1,s,recdev_LO,recdev_HI,Fcast_recr_PH2)
+  init_bounded_vector Fcast_recruitments(recdev_end+1,YrMax,recdev_LO,recdev_HI,Fcast_recr_PH2)
   init_bounded_vector Fcast_impl_error(endyr+1,j,-1,1,k)
   vector ABC_buffer(endyr+1,YrMax);
   number HCR_anchor  //  basis (denominator) for inflection in control rule.  Select virgin SSB or benchmark SSB
