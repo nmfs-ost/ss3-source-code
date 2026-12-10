@@ -135,10 +135,8 @@ FUNCTION dvariable Spawn_Recr(const dvar_vector& SRparm_work, const prevariable&
         if (recdev_doit(y) > 0)
           SRZ_surv *= mfexp(recdev(y)); //  recruitment deviation
       }
-      else if (Do_Forecast > 0)
+      else if (Do_Forecast > 0 && do_recdev >0)
       {
-        echoinput<<y<<" fcast_dev ";
-        echoinput<<Fcast_recruitments(y)<<endl;
         SRZ_surv *= mfexp(Fcast_recruitments(y));
       }
       join = 1. / (1. + mfexp(100 * (SRZ_surv - 1.)));
