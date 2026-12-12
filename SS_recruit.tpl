@@ -112,6 +112,7 @@ FUNCTION dvariable Spawn_Recr(const dvar_vector& SRparm_work, const prevariable&
       // Surv_0=1./PPR_0;   //  recruits per pup at virgin
       // Pups_0=SSB_virgin_use;  //  total population fecundity is the number of pups produced
       // Sfrac=SRparm(2);
+      // NOTE: apply_recdev is not called with this SRfxn because the dev is here in the survival
       SRZ_0 = log(1.0 / (SSB_virgin_use / Recr_virgin_use));
       steepness = SRparm_work(2);
       srz_min = SRZ_0 * (1.0 - steepness);
@@ -134,7 +135,7 @@ FUNCTION dvariable Spawn_Recr(const dvar_vector& SRparm_work, const prevariable&
         if (recdev_doit(y) > 0)
           SRZ_surv *= mfexp(recdev(y)); //  recruitment deviation
       }
-      else if (Do_Forecast > 0)
+      else if (Do_Forecast > 0 && do_recdev >0)
       {
         SRZ_surv *= mfexp(Fcast_recruitments(y));
       }
