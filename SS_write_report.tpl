@@ -352,6 +352,125 @@ FUNCTION void write_bigoutput()
     SS2out << "Current_phase: " << current_phase() << endl;
     SS2out << "Jitter: " << jitter << endl;
     SS2out << "ALK_tolerance: " << ALK_tolerance << endl;
+    // additional run settings
+    SS2out << "Final_convergence_criterion: " << final_conv << endl
+           << "SD_report_year_range: " << STD_Yr_min << " " << STD_Yr_max << endl;
+    if (N_STD_Yr_RD > 0)
+    {
+      SS2out << "Additional_SD_report_years: " << STD_Yr_RD << endl;
+    }
+
+    SS2out << "Do_Benchmark: " << Do_Benchmark << " # 0=skip; 1=Fspr,Fbtgt,Fmsy; 2=Fspr,F0.1,Fmsy; 3=add_Flimit" << endl;
+    if (Do_Benchmark > 0)
+    {
+      SS2out << "Do_MSY: " << Do_MSY << " " << MSY_name << endl
+             << "SPR_target: " << SPR_target << endl
+             << "Biomass_target_fraction: " << BTGT_frac << endl
+             << "Benchmark_years_bio_selex_relF_recruitment_SR: " << Bmark_Yr << endl
+             << "Benchmark_relative_F_basis: " << Bmark_RelF_Basis << " # 1=benchmark_years; 2=forecast_relative_F" << endl;
+      if (Do_Benchmark == 3)
+      {
+        SS2out << "Blimit_fraction: " << Blim_frac << " # negative values use fraction of Bzero" << endl;
+      }
+      if (Do_MSY == 5)
+      {
+        SS2out << "MSY_units: " << MSY_units << " # 1=dead biomass; 2=dead biomass without excluded bycatch; 3=retained biomass; 4=profits using price and costs" << endl
+               << "Fleet Cost_per_F Price_per_mt include_in_Fmey_search Fleet_name" << endl;
+        for (f = 1; f <= Nfleet; f++)
+        {
+          SS2out << f << " " << CostPerF(f) << " " << PricePerF(f) << " " << AdjustBenchF(f) << " " << fleetname(f) << endl;
+        }
+      }
+    }
+
+    SS2out << "Do_Forecast: " << Do_Forecast << " # -1=none; 1=Fspr; 2=Fmsy; 3=Ftarget; 4=average_F; 5=input_F" << endl;
+    if (Do_Forecast > 0)
+    {
+      SS2out << "Forecast_years: " << endyr + 1 << " to " << YrMax << endl
+             << "Forecast_F_multiplier: " << Fcast_Fmult << endl;
+      if (Do_Forecast == 5)
+      {
+        SS2out << "Forecast_input_F_multiplier: " << Fcast_Flevel << endl;
+      }
+      SS2out << "Forecast_recruitment_and_control_settings: " << Fcast_Loop_Control << endl
+             << "# columns: N_loops first_stochastic_loop recruitment_basis recruitment_multiplier control_rule_anchor" << endl
+             << "Forecast_relative_F_basis: " << Fcast_RelF_Basis << " # 1=mean_over_year_range; 2=explicit_season_fleet_weights" << endl
+             << "Forecast_relative_F_years: " << Fcast_RelF_yr1 << " " << Fcast_RelF_yr2 << endl
+             << "Forecast_catch_basis: " << Fcast_Catch_Basis << " # 2=dead_biomass; 3=retained_biomass; 5=dead_numbers; 6=retained_numbers" << endl
+             << "Forecast_caps_and_allocations_begin_year: " << Fcast_Cap_FirstYear << endl
+             << "Forecast_implementation_error_SD: " << Impl_Error_Std << endl;
+
+      SS2out << "Forecast_factor_averaging: factor method start_year end_year # method 0=time_varying_parameters; 1=mean_factor" << endl;
+      for (k = 1; k <= 12; k++)
+      {
+        if (Fcast_MGparm_ave(k, 1) > 0)
+        {
+          SS2out << Fcast_MGparm_ave(k, 1) << " "
+                 << (k == 10 ? Fcast_timevary_Selex : Fcast_MGparm_ave(k, 2)) << " "
+                 << (k == 10 ? Fcast_Sel_yr1 : k == 11 ? Fcast_RelF_yr1 : k == 12 ? Fcast_Rec_yr1 : Fcast_MGparm_ave(k, 3)) << " "
+                 << (k == 10 ? Fcast_Sel_yr2 : k == 11 ? Fcast_RelF_yr2 : k == 12 ? Fcast_Rec_yr2 : Fcast_MGparm_ave(k, 4)) << endl;
+        }
+      }
+
+      if (Fcast_RelF_Basis == 2)
+      {
+        SS2out << "Forecast_relative_F_weights: season fleet normalized_weight fleet_name" << endl;
+        for (s = 1; s <= nseas; s++)
+        {
+          for (f = 1; f <= Nfleet; f++)
+          {
+            if (Fcast_RelF_Use(s, f) > 0.0)
+            {
+              SS2out << s << " " << f << " " << Fcast_RelF_Use(s, f) << " " << fleetname(f) << endl;
+            }
+          }
+        }
+      }
+
+      if (Fcast_Do_Fleet_Cap > 0)
+      {
+        SS2out << "Forecast_fleet_catch_caps: fleet maximum_catch fleet_name" << endl;
+        for (f = 1; f <= Nfleet; f++)
+        {
+          if (Fcast_MaxFleetCatch(f) >= 0.0)
+          {
+            SS2out << f << " " << Fcast_MaxFleetCatch(f) << " " << fleetname(f) << endl;
+          }
+        }
+      }
+      if (Fcast_Do_Area_Cap > 0)
+      {
+        SS2out << "Forecast_area_catch_caps: area maximum_catch" << endl;
+        for (p = 1; p <= pop; p++)
+        {
+          if (Fcast_MaxAreaCatch(p) >= 0.0)
+          {
+            SS2out << p << " " << Fcast_MaxAreaCatch(p) << endl;
+          }
+        }
+      }
+      if (Fcast_Catch_Allocation_Groups > 0)
+      {
+        SS2out << "Forecast_allocation_fleet_groups: fleet group fleet_name" << endl;
+        for (f = 1; f <= Nfleet; f++)
+        {
+          if (Allocation_Fleet_Assignments(f) > 0)
+          {
+            SS2out << f << " " << Allocation_Fleet_Assignments(f) << " " << fleetname(f) << endl;
+          }
+        }
+        SS2out << "Forecast_allocation_fractions: year group_fractions" << endl;
+        for (y = 1; y <= N_Fcast_Yrs; y++)
+        {
+          SS2out << endyr + y;
+          for (k = 1; k <= Fcast_Catch_Allocation_Groups; k++)
+          {
+            SS2out << " " << Fcast_Catch_Allocation(y, k);
+          }
+          SS2out << endl;
+        }
+      }
+    }
 
     if (use_length_data > 0)
     {
