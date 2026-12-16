@@ -544,19 +544,21 @@
   }
   if (reportdetail == 3)
   {
-    for (unsigned j = 0; j <= reportdetail_list.size() - 2; j++)
+    for (unsigned j = 0; j + 1 < reportdetail_list.size(); j++)
     {
-      if (reportdetail_list[j](1) > 0 && reportdetail_list[j](1) <= 60)
+      const int report_num = reportdetail_list[j](1);
+      if (report_num > 0 && report_num <= 61)
       {
-        pick_report_use(reportdetail_list[j](1)) = "Y";
+        pick_report_use(report_num) = "Y";
       }
-      else if (reportdetail_list[j](1) >= -60)
+      else if (report_num < 0 && report_num >= -61)
       {
-        pick_report_use(-reportdetail_list[j](1)) = "N";
+        pick_report_use(-report_num) = "N";
       }
-      else if (reportdetail_list[j](1) > -100)
+      else if (report_num > -100)
       {
-        warnstream << "custom report number: " << reportdetail_list[j](1) << " is out of range and ignored";
+        warnstream << "custom report number: " << report_num
+                   << " is out of range and ignored";
         write_message(WARN, 0);
       }
     }
