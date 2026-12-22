@@ -1585,9 +1585,9 @@ FUNCTION void write_nucontrol()
   NuFore << "# if Do_MSY=5, enter MSY_Units; then list fleet_ID, cost/F, price/mt, include_in_Fmey_scaling; # -fleet_ID to fill; -9999 to terminate" << endl;
   if (Do_MSY == 5)
   {
-    NuFore << MSY_units << " # MSY_units: 1=dead biomass, 2=dead biomass w/o excluded bycatch fleet, 3=retained biomass; 4=profits using price and costs" << endl;
+    NuFore << MSY_units << " # MSY_units: 1=dead biomass, 2=dead biomass without excluded bycatch fleet, 3=retained biomass; 4=profits using price and costs" << endl;
     NuFore << "# Note: if a fleet's catch is excluded from the Fmey search, its catch or profits are still included in the MSY value using historical F levels from Bmark_years" << endl;
-    NuFore << "# Fleet Cost_per_F Price_per_F include_in_Fmey_search" << endl;
+    NuFore << "# Fleet Cost_per_F Price_per_mt include_in_Fmey_search" << endl;
     for (f = 1; f <= Nfleet; f++)
     {
       if (YPR_mask(f) > 0.0)
@@ -1616,7 +1616,7 @@ FUNCTION void write_nucontrol()
     NuFore << "#_Fcast_years for averaging:  beg_selex, end_selex, beg_relF, end_relF, beg_mean recruits, end_recruits  (enter actual year, or values of 0 or -integer to be rel. endyr)" << endl
          << Fcast_yr_rd << endl
          << "# " << Fcast_yr << endl;
-    NuFore << Fcast_timevary_Selex_rd << " # Forecast selectivity (0=fcast selex is mean from year range; 1=fcast selectivity from time-vary parms). NOTE: logic reverses in new format" << endl;
+    NuFore << Fcast_timevary_Selex_rd << " # Legacy forecast selectivity flag: 0=mean from year range; 1=time-varying parameters. Report.sso uses normalized factor method: 0=time-varying; 1=mean" << endl;
     //  
     NuFore << "# A revised protocol for the Fcast_yr specification is available and recommended. Template is below." << endl;
           warnstream << "A revised protocol for the Fcast_yr specification is available and recommended.";
